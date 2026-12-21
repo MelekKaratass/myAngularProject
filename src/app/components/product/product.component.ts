@@ -2,7 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from "@angular/common";
 import { Product } from '../../models/product';
 import { ProductResponceModel } from '../../models/productResponseModel';
-import { HttpClient } from '@angular/common/http';
+import { ProductService } from '../../services/product.service';
+
 
 
 @Component({
@@ -14,22 +15,21 @@ import { HttpClient } from '@angular/common/http';
 })
 export class ProductComponent implements OnInit {
   products: Product[] = [];
+  dataLoaded = false;
 
-  apiUrl = "https://localhost:7054/api/products/getall"
+  constructor(private productService: ProductService) {
 
-
-
-  constructor(private httpClient: HttpClient) { }
+  }
 
   ngOnInit(): void {
-    console.log("init calisti")
+
     this.getProducts();
   }
 
   getProducts() {
-    this.httpClient.get<ProductResponceModel>(this.apiUrl).subscribe((response) => {
-
+    this.productService.getProducts().subscribe(response => {
       this.products = response.data
-    });
+      this.dataLoaded = true;
+    })
   }
 }
