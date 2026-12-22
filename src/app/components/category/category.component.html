@@ -1,7 +1,18 @@
-<ul class="list-group">
-    <li class="list-group-item">An item</li>
-    <li class="list-group-item">A second item</li>
-    <li class="list-group-item">A third item</li>
-    <li class="list-group-item">A fourth item</li>
-    <li class="list-group-item">And a fifth one</li>
-</ul>
+<div *ngIf="dataLoaded==false" class="spinner-border fg-primary" role="status">
+    <span class="visually-hidden">Loading…</span>
+</div>
+<table *ngIf="dataLoaded == true" class="table table-striped table-hover table-bordered mt-3">
+    <thead class="table">
+        <tr>
+
+            <th>Kategori Adı</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let category of categories">
+
+            <td>{{ category.categoryName }}</td>
+        </tr>
+    </tbody>
+</table>

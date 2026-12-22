@@ -1,7 +1,7 @@
 <div *ngIf="dataLoaded==false" class="spinner-border fg-primary" role="status">
     <span class="visually-hidden">Loading…</span>
 </div>
-<table class="table table-striped table-hover table-bordered mt-3">
+<table *ngIf="dataLoaded == true" class="table table-striped table-hover table-bordered mt-3">
     <thead class="table">
         <tr>
             <th>Id</th>
