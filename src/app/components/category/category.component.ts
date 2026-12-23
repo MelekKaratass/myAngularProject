@@ -17,14 +17,32 @@ export class CategoryComponent implements OnInit {
   categories: Category[] = [];
   currentCategory: Category;
   dataLoaded = false;
+  errorMessage = '';
+
   constructor(private categoryService: CategoryService) { }
+
   ngOnInit(): void {
     this.getCategories();
   }
-  getCategories() {
-    this.categoryService.getCategories().subscribe(response => {
-      this.categories = response.data
-      this.dataLoaded = true;
+
+  getCategories(): void {
+    this.dataLoaded = false;
+    this.errorMessage = '';
+    this.categoryService.getCategories().subscribe({
+      next: response => {
+        this.dataLoaded = true;
+        if (!response.success) {
+          this.categories = [];
+          this.errorMessage = response.message || 'Kategoriler yüklenemedi.';
+          return;
+        }
+        this.categories = response.data;
+      },
+      error: () => {
+        this.categories = [];
+        this.errorMessage = 'Kategoriler yüklenirken bir hata oluştu.';
+        this.dataLoaded = true;
+      }
     })
   }
   setCurrentCategory(category: Category) {

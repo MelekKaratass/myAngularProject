@@ -5,6 +5,9 @@
         {{category.categoryName}}</li>
 
 </ul>
+<div *ngIf="errorMessage" class="alert alert-danger mt-2" role="alert">
+    {{ errorMessage }}
+</div>
 <h5 *ngIf="currentCategory && currentCategory.categoryId != 0">
     {{currentCategory.categoryName}} seçtiniz
 </h5>

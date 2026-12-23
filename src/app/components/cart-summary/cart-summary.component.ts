@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CartItem } from '../../models/cartitem';
 import { CartService } from '../../services/cart.service';
@@ -12,10 +12,7 @@ import { CartService } from '../../services/cart.service';
 })
 export class CartSummaryComponent implements OnInit {
   cartItems: CartItem[] = [];
-
-  constructor(private cartService: CartService) { }
-
-
+  private readonly cartService = inject(CartService);
 
   ngOnInit(): void {
     this.getCart();

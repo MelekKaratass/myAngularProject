@@ -1,6 +1,9 @@
 <div *ngIf="!dataLoaded" class="spinner-border text-primary" role="status">
     <span class="visually-hidden">Loading…</span>
 </div>
+<div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+    {{ errorMessage }}
+</div>
 
 <div class="mb-3">
     <label for="filterText" class="form-label">Ürün Ara</label>
@@ -11,7 +14,7 @@
     {{filterText}} aradınız.
 </div>
 
-<table *ngIf="dataLoaded" class="table table-striped table-hover table-bordered mt-3">
+<table *ngIf="dataLoaded && !errorMessage" class="table table-striped table-hover table-bordered mt-3">
     <thead>
         <tr>
             <th>Id</th>
