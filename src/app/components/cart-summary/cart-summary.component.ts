@@ -1,6 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CartItem } from '../../models/cartitem';
+import { Product } from '../../models/product';
 import { CartService } from '../../services/cart.service';
 
 @Component({
@@ -20,5 +21,9 @@ export class CartSummaryComponent implements OnInit {
 
   getCart() {
     this.cartItems = this.cartService.list();
+  }
+
+  removeFromCart(product: Product): void {
+    this.cartService.removeFromCart(product);
   }
 }

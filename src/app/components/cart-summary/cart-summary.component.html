@@ -3,11 +3,15 @@
         Sepetiniz
     </button>
     <ul class="dropdown-menu">
-        <li *ngFor="let cartItem of cartItems">
-            <a class="dropdown-item">
+        <li *ngFor="let cartItem of cartItems" class="d-flex align-items-center">
+            <span class="dropdown-item-text flex-grow-1">
                 <span class="badge bg-secondary me-1">{{ cartItem.quantity }}</span>
                 {{ cartItem.product.productName }}
-            </a>
+            </span>
+            <button type="button" class="btn btn-sm btn-outline-danger me-2"
+                aria-label="Ürünü sepetten sil" (click)="removeFromCart(cartItem.product)">
+                Sil
+            </button>
         </li>
         <li *ngIf="cartItems.length === 0">
             <span class="dropdown-item-text text-muted">Sepetiniz boş</span>
