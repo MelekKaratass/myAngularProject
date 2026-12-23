@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CartSummaryComponent } from '../cart-summary/cart-summary.component';
 
 @Component({
   selector: 'app-navi',
   standalone: true,
-  imports: [CartSummaryComponent],
+  imports: [CartSummaryComponent, RouterLink],
   templateUrl: './navi.component.html',
   styleUrl: './navi.component.css'
 })

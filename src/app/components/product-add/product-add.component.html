@@ -1,1 +1,85 @@
-<p>product-add works!</p>
+<div class="content">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="title">Ürün Ekle</h5>
+            </div>
+            <form [formGroup]="productAddForm" (ngSubmit)="add()">
+                <div class="card-body">
+                    <div *ngIf="categoryErrorMessage" class="alert alert-danger" role="alert">
+                        {{ categoryErrorMessage }}
+                    </div>
+                    <div *ngIf="categoriesLoaded && categories.length === 0 && !categoryErrorMessage"
+                        class="alert alert-warning" role="alert">
+                        Ürün eklemek için kullanılabilir kategori bulunamadı.
+                    </div>
+                    <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+                        {{ errorMessage }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="productName" class="form-label">Ürün Adı</label>
+                        <input type="text" id="productName" formControlName="productName" class="form-control"
+                            maxlength="40" placeholder="Ürün adı" />
+                        <div *ngIf="productAddForm.controls.productName.touched && productAddForm.controls.productName.hasError('required')"
+                            class="text-danger">
+                            Ürün adı zorunludur.
+                        </div>
+                        <div *ngIf="productAddForm.controls.productName.touched && productAddForm.controls.productName.hasError('maxlength')"
+                            class="text-danger">
+                            Ürün adı en fazla 40 karakter olabilir.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="categoryId" class="form-label">Kategori</label>
+                        <select id="categoryId" formControlName="categoryId" class="form-select">
+                            <option [ngValue]="null" disabled>Kategori seçin</option>
+                            <option *ngFor="let category of categories" [ngValue]="category.categoryId">
+                                {{ category.categoryName }}
+                            </option>
+                        </select>
+                        <div *ngIf="productAddForm.controls.categoryId.touched && productAddForm.controls.categoryId.hasError('required')"
+                            class="text-danger">
+                            Kategori seçimi zorunludur.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="unitsInStock" class="form-label">Stok Adedi</label>
+                        <input type="number" id="unitsInStock" formControlName="unitsInStock" class="form-control"
+                            min="0" step="1" placeholder="Stok adedi" />
+                        <div *ngIf="productAddForm.controls.unitsInStock.touched && productAddForm.controls.unitsInStock.hasError('required')"
+                            class="text-danger">
+                            Stok adedi zorunludur.
+                        </div>
+                        <div *ngIf="productAddForm.controls.unitsInStock.touched && productAddForm.controls.unitsInStock.hasError('min')"
+                            class="text-danger">
+                            Stok adedi negatif olamaz.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="unitPrice" class="form-label">Birim Fiyatı</label>
+                        <input type="number" id="unitPrice" formControlName="unitPrice" class="form-control"
+                            min="0" step="0.01" placeholder="Birim fiyatı" />
+                        <div *ngIf="productAddForm.controls.unitPrice.touched && productAddForm.controls.unitPrice.hasError('required')"
+                            class="text-danger">
+                            Birim fiyatı zorunludur.
+                        </div>
+                        <div *ngIf="productAddForm.controls.unitPrice.touched && productAddForm.controls.unitPrice.hasError('min')"
+                            class="text-danger">
+                            Birim fiyatı negatif olamaz.
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button type="submit" class="btn btn-primary"
+                        [disabled]="adding || !categoriesLoaded || categories.length === 0">
+                        {{ adding ? 'Ekleniyor...' : 'Ekle' }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
