@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { CartItem } from '../../models/cartitem';
 import { Product } from '../../models/product';
 import { CartService } from '../../services/cart.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-cart-summary',
@@ -15,6 +16,7 @@ export class CartSummaryComponent implements OnInit {
   cartItems: CartItem[] = [];
   private readonly cartService = inject(CartService);
 
+  private readonly toastrService = inject(ToastrService)
   ngOnInit(): void {
     this.getCart();
   }
@@ -25,5 +27,8 @@ export class CartSummaryComponent implements OnInit {
 
   removeFromCart(product: Product): void {
     this.cartService.removeFromCart(product);
+    this.toastrService.error(product.productName + ' sepetten silindi.', 'Silindi');
+
+
   }
 }
