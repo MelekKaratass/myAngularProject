@@ -1,24 +1,35 @@
-<div *ngIf="dataLoaded==false" class="spinner-border fg-primary" role="status">
+<div *ngIf="!dataLoaded" class="spinner-border text-primary" role="status">
     <span class="visually-hidden">Loading…</span>
 </div>
-<table *ngIf="dataLoaded == true" class="table table-striped table-hover table-bordered mt-3">
-    <thead class="table">
+
+<div class="mb-3">
+    <label for="filterText" class="form-label">Ürün Ara</label>
+    <input type="text" [(ngModel)]="filterText" class="form-control" id="filterText"
+        placeholder="Arama ifadesi giriniz.">
+</div>
+<div *ngIf="filterText.length>2" class="alert alert-success">
+    {{filterText}} aradınız.
+</div>
+
+<table *ngIf="dataLoaded" class="table table-striped table-hover table-bordered mt-3">
+    <thead>
         <tr>
             <th>Id</th>
             <th>Ürün Adı</th>
             <th>Kategori</th>
             <th>Fiyat</th>
+            <th>Kdv'li Fiyat</th>
             <th>Stok Adeti</th>
         </tr>
     </thead>
     <tbody>
         <tr *ngFor="let product of products">
             <td>{{ product.productId }}</td>
-            <td>{{ product.productName }}</td>
+            <td>{{ product.productName | uppercase }}</td>
             <td>{{ product.categoryId }}</td>
-            <td>{{ product.unitPrice }} ₺</td>
-            <td>{{ product.unitsInStock}} ₺</td>
-
+            <td>{{ product.unitPrice | currency:'TRY':'symbol-narrow':'1.2-2' }}</td>
+            <td>{{ product.unitPrice | vatAdded:18 | currency:'TRY':'symbol-narrow':'1.2-2' }}</td>
+            <td>{{ product.unitsInStock }}</td>
         </tr>
     </tbody>
 </table>
