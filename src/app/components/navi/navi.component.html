@@ -1,27 +1,29 @@
-<nav class="navbar navbar-expand-md bg-body-tertiary">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="#">Navbar</a>
+<nav class="navbar navbar-expand-lg app-navbar">
+    <div class="container-fluid app-navbar-inner">
+        <a class="navbar-brand" routerLink="/products" aria-label="Northwind ürünler sayfası">
+            <span class="brand-mark">NW</span>
+            <span class="brand-copy">
+                <strong>Northwind</strong>
+                <small>Yönetim paneli</small>
+            </span>
+        </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
             aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <ul class="navbar-nav me-auto">
                 <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    <a class="nav-link" routerLink="/products" routerLinkActive="active">Ürünler</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" routerLink="/products/add">Ürün Ekle</a>
+                    <a class="nav-link add-product-link" routerLink="/products/add">
+                        <span aria-hidden="true">+</span>
+                        Ürün Ekle
+                    </a>
                 </li>
                 <app-cart-summary></app-cart-summary>
-                <li class="nav-item">
-                    <a class="nav-link disabled" aria-disabled="true">Disabled</a>
-                </li>
             </ul>
-            <form class="d-flex" role="search">
-                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                <button class="btn btn-outline-success" type="submit">Search</button>
-            </form>
         </div>
     </div>
 </nav>

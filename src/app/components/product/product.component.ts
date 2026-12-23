@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from "@angular/common";
+import { HttpErrorResponse } from '@angular/common/http';
 import { Product } from '../../models/product';
 
 import { ProductService } from '../../services/product.service';
@@ -17,13 +18,14 @@ import { ListResponseModel } from '../../models/listResponseModel';
   standalone: true,
   imports: [CommonModule, VatAddedPipe, FormsModule, FilterPipePipe],
   templateUrl: './product.component.html',
-  styleUrl: './product.component.css'
 })
 export class ProductComponent implements OnInit {
   products: Product[] = [];
   dataLoaded = false;
   filterText = "";
   errorMessage = '';
+  actionErrorMessage = '';
+  deletingProductIds = new Set<number>();
 
   constructor(
     private productService: ProductService,
@@ -78,5 +80,44 @@ export class ProductComponent implements OnInit {
   addToCart(product: Product) {
     this.cartService.addToCart(product);
     this.toastrService.success("Sepete eklendi.", product.productName);
+  }
+
+  deleteProduct(product: Product): void {
+    if (!window.confirm(`"${product.productName}" ürününü silmek istiyor musunuz?`)) {
+      return;
+    }
+
+    this.deletingProductIds.add(product.productId);
+    this.actionErrorMessage = '';
+    this.productService.deleteProduct(product).subscribe({
+      next: response => {
+        this.deletingProductIds.delete(product.productId);
+        if (response.body?.success === false) {
+          this.actionErrorMessage = response.body.message || 'Ürün silinemedi.';
+          return;
+        }
+
+        this.products = this.products.filter(item => item.productId !== product.productId);
+        this.toastrService.success(response.body?.message || 'Ürün silindi.');
+      },
+      error: error => {
+        this.deletingProductIds.delete(product.productId);
+        this.actionErrorMessage = this.getHttpErrorMessage(error, 'Ürün silinemedi.');
+      }
+    });
+  }
+
+  private getHttpErrorMessage(error: unknown, fallback: string): string {
+    if (!(error instanceof HttpErrorResponse)) {
+      return fallback;
+    }
+
+    const body: unknown = error.error;
+    if (body && typeof body === 'object' && 'message' in body &&
+      typeof body.message === 'string' && body.message.trim()) {
+      return body.message;
+    }
+
+    return error.status ? `${fallback} (HTTP ${error.status}).` : fallback;
   }
 }

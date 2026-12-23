@@ -1,13 +1,56 @@
-<ul class="list-group">
-    <li (click)="clearCurrentCategory()" [class]="getAllCategoryClass()" routerLink="/products">Tüm Ürünler</li>
-    <li (click)="setCurrentCategory(category)" routerLink="/products/category/{{category.categoryId}}"
-        *ngFor="let category of categories" [class]="getCurrentCategoryClass(category)">
-        {{category.categoryName}}</li>
+<section class="category-card">
+    <header class="category-heading">
+        <div>
+            <span class="section-eyebrow">KATALOG</span>
+            <h2>Kategoriler</h2>
+        </div>
+        <span class="category-count">{{ categories.length }}</span>
+    </header>
 
-</ul>
-<div *ngIf="errorMessage" class="alert alert-danger mt-2" role="alert">
-    {{ errorMessage }}
-</div>
-<h5 *ngIf="currentCategory && currentCategory.categoryId != 0">
-    {{currentCategory.categoryName}} seçtiniz
-</h5>
+    <div *ngIf="errorMessage" class="alert alert-danger category-alert" role="alert">
+        {{ errorMessage }}
+    </div>
+    <div *ngIf="actionErrorMessage" class="alert alert-danger category-alert" role="alert">
+        {{ actionErrorMessage }}
+    </div>
+
+    <nav class="category-list" aria-label="Ürün kategorileri">
+        <a class="category-row" [class.active]="!currentCategory" routerLink="/products"
+            (click)="clearCurrentCategory()">
+            <span class="category-dot" aria-hidden="true"></span>
+            <span class="category-name">Tüm Ürünler</span>
+            <span class="category-arrow" aria-hidden="true">›</span>
+        </a>
+        <div *ngFor="let category of categories" class="category-row"
+            [class.active]="currentCategory?.categoryId === category.categoryId">
+            <a class="category-link" [routerLink]="['/products/category', category.categoryId]"
+                (click)="setCurrentCategory(category)">
+                <span class="category-dot" aria-hidden="true"></span>
+                <span class="category-name">{{ category.categoryName }}</span>
+            </a>
+            <button type="button" class="category-delete" [disabled]="deletingCategoryIds.has(category.categoryId)"
+                [attr.aria-label]="'Sil ' + category.categoryName"
+                (click)="deleteCategory(category, $event)">
+                {{ deletingCategoryIds.has(category.categoryId) ? '…' : '×' }}
+            </button>
+        </div>
+    </nav>
+
+    <div *ngIf="currentCategory" class="selected-category">
+        Seçili kategori <strong>{{ currentCategory.categoryName }}</strong>
+    </div>
+
+    <form class="category-add-form" (ngSubmit)="addCategory()">
+        <label for="newCategoryName" class="form-label">Yeni kategori</label>
+        <div class="input-group">
+            <input type="text" id="newCategoryName" name="newCategoryName" class="form-control"
+                [(ngModel)]="newCategoryName" maxlength="15" required placeholder="Kategori adı">
+            <button type="submit" class="btn btn-primary"
+                [disabled]="addingCategory || !newCategoryName.trim()"
+                [attr.aria-label]="addingCategory ? 'Kategori ekleniyor' : 'Kategori ekle'">
+                {{ addingCategory ? '…' : '+' }}
+            </button>
+        </div>
+        <small>En fazla 15 karakter</small>
+    </form>
+</section>

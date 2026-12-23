@@ -1,42 +1,84 @@
-<div *ngIf="!dataLoaded" class="spinner-border text-primary" role="status">
-    <span class="visually-hidden">Loading…</span>
-</div>
-<div *ngIf="errorMessage" class="alert alert-danger" role="alert">
-    {{ errorMessage }}
-</div>
+<section class="product-page">
+    <header class="page-heading">
+        <div>
+            <span class="section-eyebrow">ENVANTER</span>
+            <h1>Ürünler</h1>
+            <p>Ürün kataloğunu görüntüleyin ve yönetin.</p>
+        </div>
+        <div *ngIf="dataLoaded && !errorMessage" class="product-count">
+            <strong>{{ products.length }}</strong>
+            <span>ürün</span>
+        </div>
+    </header>
 
-<div class="mb-3">
-    <label for="filterText" class="form-label">Ürün Ara</label>
-    <input type="text" [(ngModel)]="filterText" class="form-control" id="filterText"
-        placeholder="Arama ifadesi giriniz.">
-</div>
-<div *ngIf="filterText.length>2" class="alert alert-success">
-    {{filterText}} aradınız.
-</div>
+    <div *ngIf="!dataLoaded" class="loading-panel" role="status">
+        <span class="spinner-border spinner-border-sm text-primary" aria-hidden="true"></span>
+        <span>Ürünler yükleniyor...</span>
+    </div>
+    <div *ngIf="errorMessage" class="alert alert-danger app-alert" role="alert">
+        {{ errorMessage }}
+    </div>
+    <div *ngIf="actionErrorMessage" class="alert alert-danger app-alert" role="alert">
+        {{ actionErrorMessage }}
+    </div>
 
-<table *ngIf="dataLoaded && !errorMessage" class="table table-striped table-hover table-bordered mt-3">
-    <thead>
-        <tr>
-            <th>Id</th>
-            <th>Ürün Adı</th>
-            <th>Kategori</th>
-            <th>Fiyat</th>
-            <th>Kdv'li Fiyat</th>
-            <th>Stok Adeti</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr *ngFor="let product of products | filterPipe:filterText">
-            <td>{{ product.productId }}</td>
-            <td>{{ product.productName | uppercase }}</td>
-            <td>{{ product.categoryId }}</td>
-            <td>{{ product.unitPrice | currency:'TRY':'symbol-narrow':'1.2-2' }}</td>
-            <td>{{ product.unitPrice | vatAdded:18 | currency:'TRY':'symbol-narrow':'1.2-2' }}</td>
-            <td>{{ product.unitsInStock }}</td>
-            <td>
-                <button (click)="addToCart(product)" class="btn btn-success">Sepete ekle</button>
-            </td>
-        </tr>
-    </tbody>
-</table>
+    <div class="product-toolbar">
+        <label class="search-field" for="filterText">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input type="search" [(ngModel)]="filterText" id="filterText"
+                placeholder="Ürün adıyla ara..." autocomplete="off">
+        </label>
+        <span class="search-hint">Aramak için ürün adını yazın</span>
+    </div>
+
+    <div *ngIf="dataLoaded && !errorMessage" class="product-table-card">
+        <div class="table-responsive">
+            <table class="table product-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">Ürün</th>
+                        <th scope="col">Kategori</th>
+                        <th scope="col">Birim fiyatı</th>
+                        <th scope="col">KDV dahil</th>
+                        <th scope="col">Stok</th>
+                        <th scope="col" class="text-end">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let product of products | filterPipe:filterText">
+                        <td>
+                            <div class="product-name">{{ product.productName }}</div>
+                            <small class="product-id">Ürün #{{ product.productId }}</small>
+                        </td>
+                        <td><span class="category-pill">Kategori {{ product.categoryId }}</span></td>
+                        <td class="price-cell">{{ product.unitPrice | currency:'TRY':'symbol-narrow':'1.2-2' }}</td>
+                        <td class="price-cell">
+                            {{ product.unitPrice | vatAdded:18 | currency:'TRY':'symbol-narrow':'1.2-2' }}
+                        </td>
+                        <td>
+                            <span class="stock-pill" [class.stock-low]="product.unitsInStock < 10">
+                                {{ product.unitsInStock }} adet
+                            </span>
+                        </td>
+                        <td>
+                            <div class="product-actions">
+                                <button type="button" (click)="addToCart(product)" class="btn btn-add-cart">
+                                    Sepete ekle
+                                </button>
+                                <button type="button" (click)="deleteProduct(product)" class="btn btn-delete-product"
+                                    [disabled]="deletingProductIds.has(product.productId)">
+                                    {{ deletingProductIds.has(product.productId) ? 'Siliniyor...' : 'Sil' }}
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr *ngIf="(products | filterPipe:filterText).length === 0">
+                        <td colspan="6" class="empty-state">
+                            Aramanızla eşleşen ürün bulunamadı.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

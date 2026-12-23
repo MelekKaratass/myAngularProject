@@ -33,4 +33,10 @@ export class ProductService {
     });
   }
 
+  deleteProduct(product: Product): Observable<HttpResponse<ResponseModel>> {
+    return this.httpClient.post<ResponseModel>(this.apiUrl + 'products/delete', product, {
+      observe: 'response'
+    });
+  }
+
 }

@@ -1,25 +1,35 @@
 import { Component, OnInit } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
 import { Category } from '../../models/category';
 import { CategoryService } from '../../services/category.service';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 
 
 @Component({
   selector: 'app-category',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './category.component.html',
-  styleUrl: './category.component.css'
 })
 export class CategoryComponent implements OnInit {
 
   categories: Category[] = [];
-  currentCategory: Category;
+  currentCategory: Category | null = null;
   dataLoaded = false;
   errorMessage = '';
+  actionErrorMessage = '';
+  newCategoryName = '';
+  addingCategory = false;
+  deletingCategoryIds = new Set<number>();
 
-  constructor(private categoryService: CategoryService) { }
+  constructor(
+    private categoryService: CategoryService,
+    private toastrService: ToastrService,
+    private router: Router
+  ) { }
 
   ngOnInit(): void {
     this.getCategories();
@@ -49,21 +59,80 @@ export class CategoryComponent implements OnInit {
     this.currentCategory = category;
   }
 
-  getCurrentCategoryClass(category: Category) {
-    if (category == this.currentCategory) {
-      return "list-group-item active"
-    }
-    else {
-      return "list-group-item"
-    }
-  }
   clearCurrentCategory() {
-    this.currentCategory = { categoryId: 0, categoryName: "" };
+    this.currentCategory = null;
   }
-  getAllCategoryClass() {
-    if (!this.currentCategory || this.currentCategory.categoryId == 0)
-      return "list-group-item active"
-    else
-      return "list-group-item"
+
+  addCategory(): void {
+    const categoryName = this.newCategoryName.trim();
+    if (this.addingCategory || !categoryName) {
+      return;
+    }
+
+    this.actionErrorMessage = '';
+    this.addingCategory = true;
+    this.categoryService.addCategory({ categoryName }).subscribe({
+      next: response => {
+        this.addingCategory = false;
+        if (response.body?.success === false) {
+          this.actionErrorMessage = response.body.message || 'Kategori eklenemedi.';
+          return;
+        }
+
+        this.newCategoryName = '';
+        this.toastrService.success(response.body?.message || 'Kategori eklendi.');
+        this.getCategories();
+      },
+      error: error => {
+        this.addingCategory = false;
+        this.actionErrorMessage = this.getHttpErrorMessage(error, 'Kategori eklenemedi.');
+      }
+    });
+  }
+
+  deleteCategory(category: Category, event: MouseEvent): void {
+    event.preventDefault();
+    event.stopPropagation();
+    if (this.deletingCategoryIds.has(category.categoryId) ||
+      !window.confirm(`"${category.categoryName}" kategorisini silmek istiyor musunuz?`)) {
+      return;
+    }
+
+    this.deletingCategoryIds.add(category.categoryId);
+    this.actionErrorMessage = '';
+    this.categoryService.deleteCategory(category).subscribe({
+      next: response => {
+        this.deletingCategoryIds.delete(category.categoryId);
+        if (response.body?.success === false) {
+          this.actionErrorMessage = response.body.message || 'Kategori silinemedi.';
+          return;
+        }
+
+        this.categories = this.categories.filter(item => item.categoryId !== category.categoryId);
+        if (this.currentCategory?.categoryId === category.categoryId) {
+          this.clearCurrentCategory();
+          void this.router.navigate(['/products']);
+        }
+        this.toastrService.success(response.body?.message || 'Kategori silindi.');
+      },
+      error: error => {
+        this.deletingCategoryIds.delete(category.categoryId);
+        this.actionErrorMessage = this.getHttpErrorMessage(error, 'Kategori silinemedi.');
+      }
+    });
+  }
+
+  private getHttpErrorMessage(error: unknown, fallback: string): string {
+    if (!(error instanceof HttpErrorResponse)) {
+      return fallback;
+    }
+
+    const body: unknown = error.error;
+    if (body && typeof body === 'object' && 'message' in body &&
+      typeof body.message === 'string' && body.message.trim()) {
+      return body.message;
+    }
+
+    return error.status ? `${fallback} (HTTP ${error.status}).` : fallback;
   }
 }

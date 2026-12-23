@@ -1,0 +1,97 @@
+.app-navbar {
+    background: linear-gradient(115deg, #10243a, #173b59);
+    box-shadow: 0 8px 28px rgb(15 35 55 / 18%);
+    padding: 0.8rem 0;
+}
+
+.app-navbar-inner {
+    max-width: 1500px;
+}
+
+.navbar-brand {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.75rem;
+    margin-right: 2.5rem;
+}
+
+.brand-mark {
+    align-items: center;
+    background: linear-gradient(145deg, #48c6ef, #3b82f6);
+    border-radius: 0.85rem;
+    box-shadow: 0 5px 14px rgb(59 130 246 / 35%);
+    color: #fff;
+    display: inline-flex;
+    font-size: 0.85rem;
+    font-weight: 800;
+    height: 2.5rem;
+    justify-content: center;
+    letter-spacing: 0.04em;
+    width: 2.5rem;
+}
+
+.brand-copy {
+    display: grid;
+    line-height: 1.15;
+}
+
+.brand-copy strong {
+    color: #fff;
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+}
+
+.brand-copy small {
+    color: #a9bdd0;
+    font-size: 0.68rem;
+    margin-top: 0.2rem;
+}
+
+.app-navbar .nav-link {
+    border-radius: 0.6rem;
+    color: #c7d5e2;
+    font-size: 0.92rem;
+    margin-right: 0.35rem;
+    padding: 0.65rem 0.9rem;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link.active {
+    background-color: rgb(255 255 255 / 10%);
+    color: #fff;
+}
+
+.app-navbar .add-product-link {
+    align-items: center;
+    background: #fff;
+    color: #173b59;
+    display: inline-flex;
+    font-weight: 650;
+    gap: 0.45rem;
+}
+
+.app-navbar .add-product-link:hover {
+    background: #e8f3ff;
+    color: #10243a;
+}
+
+.add-product-link span {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.app-navbar .navbar-toggler {
+    border-color: rgb(255 255 255 / 35%);
+}
+
+.app-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgb(72 198 239 / 25%);
+}
+
+@media (max-width: 991.98px) {
+    .app-navbar .navbar-nav {
+        align-items: flex-start;
+        padding-top: 0.8rem;
+    }
+}

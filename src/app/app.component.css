@@ -1,0 +1,11 @@
+.app-container {
+    max-width: 1500px;
+    padding-bottom: 3rem;
+    padding-top: 1rem;
+}
+
+.app-container > .row {
+    align-items: flex-start;
+    --bs-gutter-x: 1.5rem;
+    --bs-gutter-y: 1.5rem;
+}

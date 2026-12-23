@@ -12,8 +12,7 @@ import { ProductService } from '../../services/product.service';
   selector: 'app-product-add',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './product-add.component.html',
-  styleUrl: './product-add.component.css'
+  templateUrl: './product-add.component.html'
 })
 export class ProductAddComponent implements OnInit {
   productAddForm!: FormGroup<{
