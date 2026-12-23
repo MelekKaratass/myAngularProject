@@ -14,10 +14,9 @@ import { Observable } from 'rxjs';
 import { ListResponseModel } from '../../models/listResponseModel';
 
 @Component({
-  selector: 'app-product',
-  standalone: true,
-  imports: [CommonModule, VatAddedPipe, FormsModule, FilterPipePipe],
-  templateUrl: './product.component.html',
+    selector: 'app-product',
+    imports: [CommonModule, VatAddedPipe, FormsModule, FilterPipePipe],
+    templateUrl: './product.component.html'
 })
 export class ProductComponent implements OnInit {
   products: Product[] = [];

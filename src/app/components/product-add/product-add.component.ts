@@ -9,10 +9,9 @@ import { CategoryService } from '../../services/category.service';
 import { ProductService } from '../../services/product.service';
 
 @Component({
-  selector: 'app-product-add',
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './product-add.component.html'
+    selector: 'app-product-add',
+    imports: [CommonModule, ReactiveFormsModule],
+    templateUrl: './product-add.component.html'
 })
 export class ProductAddComponent implements OnInit {
   productAddForm!: FormGroup<{

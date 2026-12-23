@@ -9,10 +9,9 @@ import { ToastrService } from 'ngx-toastr';
 
 
 @Component({
-  selector: 'app-category',
-  standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
-  templateUrl: './category.component.html',
+    selector: 'app-category',
+    imports: [CommonModule, FormsModule, RouterLink],
+    templateUrl: './category.component.html'
 })
 export class CategoryComponent implements OnInit {
 

@@ -6,11 +6,10 @@ import { CartService } from '../../services/cart.service';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-cart-summary',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './cart-summary.component.html',
-  styleUrl: './cart-summary.component.css'
+    selector: 'app-cart-summary',
+    imports: [CommonModule],
+    templateUrl: './cart-summary.component.html',
+    styleUrl: './cart-summary.component.css'
 })
 export class CartSummaryComponent implements OnInit {
   cartItems: CartItem[] = [];
