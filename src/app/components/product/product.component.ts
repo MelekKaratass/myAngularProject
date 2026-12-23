@@ -8,6 +8,7 @@ import { VatAddedPipe } from '../../pipes/vat-added.pipe';
 import { FormsModule } from '@angular/forms';
 import { FilterPipePipe } from '../../pipes/filter-pipe.pipe';
 import { ToastrService } from 'ngx-toastr';
+import { CartService } from '../../services/cart.service';
 
 
 
@@ -23,7 +24,12 @@ export class ProductComponent implements OnInit {
   dataLoaded = false;
   filterText = "";
 
-  constructor(private productService: ProductService, private activatedRoute: ActivatedRoute, private toastrSevice: ToastrService) {
+  constructor(
+    private productService: ProductService,
+    private activatedRoute: ActivatedRoute,
+    private toastrService: ToastrService,
+    private cartService: CartService
+  ) {
 
   }
 
@@ -53,6 +59,7 @@ export class ProductComponent implements OnInit {
     })
   }
   addToCart(product: Product) {
-    this.toastrSevice.success("Sepete eklendi.", product.productName);
+    this.cartService.addToCart(product);
+    this.toastrService.success("Sepete eklendi.", product.productName);
   }
 }
