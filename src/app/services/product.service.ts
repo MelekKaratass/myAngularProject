@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 
 import { Observable } from 'rxjs';
@@ -27,8 +27,10 @@ export class ProductService {
     return this.httpClient.get<ListResponseModel<Product>>(newPath);
   }
 
-  addProduct(product: Omit<Product, 'productId'>): Observable<ResponseModel> {
-    return this.httpClient.post<ResponseModel>(this.apiUrl + 'products/add', product);
+  addProduct(product: Omit<Product, 'productId'>): Observable<HttpResponse<ResponseModel>> {
+    return this.httpClient.post<ResponseModel>(this.apiUrl + 'products/add', product, {
+      observe: 'response'
+    });
   }
 
 }

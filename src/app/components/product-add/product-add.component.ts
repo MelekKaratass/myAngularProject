@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -68,9 +69,12 @@ export class ProductAddComponent implements OnInit {
         }
         this.categories = response.data;
       },
-      error: () => {
+      error: error => {
         this.categoriesLoaded = true;
-        this.categoryErrorMessage = 'Kategoriler yüklenirken bir hata oluştu.';
+        this.categoryErrorMessage = this.getHttpErrorMessage(
+          error,
+          'Kategoriler yüklenirken bir hata oluştu.'
+        );
       }
     });
   }
@@ -106,19 +110,36 @@ export class ProductAddComponent implements OnInit {
     }).subscribe({
       next: response => {
         this.adding = false;
-        if (!response.success) {
-          this.errorMessage = response.message || 'Ürün eklenemedi.';
+        if (response.body?.success === false) {
+          this.errorMessage = response.body.message || 'Ürün eklenemedi.';
           return;
         }
 
-        this.toastrService.success(response.message || 'Ürün başarıyla eklendi.');
+        this.toastrService.success(response.body?.message || 'Ürün başarıyla eklendi.');
         this.productAddForm.reset();
         void this.router.navigate(['/products']);
       },
-      error: () => {
+      error: error => {
         this.adding = false;
-        this.errorMessage = 'Ürün eklenirken bir hata oluştu.';
+        this.errorMessage = this.getHttpErrorMessage(
+          error,
+          'Ürün eklenirken bir hata oluştu.'
+        );
       }
     });
+  }
+
+  private getHttpErrorMessage(error: unknown, fallback: string): string {
+    if (!(error instanceof HttpErrorResponse)) {
+      return fallback;
+    }
+
+    const body: unknown = error.error;
+    if (body && typeof body === 'object' && 'message' in body &&
+      typeof body.message === 'string' && body.message.trim()) {
+      return body.message;
+    }
+
+    return error.status ? `${fallback} (HTTP ${error.status}).` : fallback;
   }
 }
