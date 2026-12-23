@@ -20,6 +20,7 @@
             <th>Fiyat</th>
             <th>Kdv'li Fiyat</th>
             <th>Stok Adeti</th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -30,6 +31,9 @@
             <td>{{ product.unitPrice | currency:'TRY':'symbol-narrow':'1.2-2' }}</td>
             <td>{{ product.unitPrice | vatAdded:18 | currency:'TRY':'symbol-narrow':'1.2-2' }}</td>
             <td>{{ product.unitsInStock }}</td>
+            <td>
+                <button (click)="addToCart(product)" class="btn btn-success">Sepete ekle</button>
+            </td>
         </tr>
     </tbody>
 </table>
