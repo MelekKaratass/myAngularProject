@@ -16,12 +16,14 @@
                 <li class="nav-item">
                     <a class="nav-link" routerLink="/products" routerLinkActive="active">Ürünler</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link add-product-link" routerLink="/products/add">
-                        <span aria-hidden="true">+</span>
-                        Ürün Ekle
-                    </a>
-                </li>
+                @if (isAuthenticated()) {
+                    <li class="nav-item">
+                        <a class="nav-link add-product-link" routerLink="/products/add">
+                            <span aria-hidden="true">+</span>
+                            Ürün Ekle
+                        </a>
+                    </li>
+                }
                 <app-cart-summary></app-cart-summary>
             </ul>
             @if (isAuthenticated()) {

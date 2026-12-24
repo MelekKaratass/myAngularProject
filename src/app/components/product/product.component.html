@@ -65,10 +65,12 @@
                                 <button type="button" (click)="addToCart(product)" class="btn btn-add-cart">
                                     Sepete ekle
                                 </button>
-                                <button type="button" (click)="deleteProduct(product)" class="btn btn-delete-product"
-                                    [disabled]="deletingProductIds.has(product.productId)">
-                                    {{ deletingProductIds.has(product.productId) ? 'Siliniyor...' : 'Sil' }}
-                                </button>
+                                @if (isAuthenticated()) {
+                                    <button type="button" (click)="deleteProduct(product)" class="btn btn-delete-product"
+                                        [disabled]="deletingProductIds.has(product.productId)">
+                                        {{ deletingProductIds.has(product.productId) ? 'Siliniyor...' : 'Sil' }}
+                                    </button>
+                                }
                             </div>
                         </td>
                     </tr>

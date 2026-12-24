@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, Signal } from '@angular/core';
 import { CommonModule } from "@angular/common";
 import { HttpErrorResponse } from '@angular/common/http';
 import { Product } from '../../models/product';
@@ -12,6 +12,7 @@ import { ToastrService } from 'ngx-toastr';
 import { CartService } from '../../services/cart.service';
 import { Observable } from 'rxjs';
 import { ListResponseModel } from '../../models/listResponseModel';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
     selector: 'app-product',
@@ -25,15 +26,17 @@ export class ProductComponent implements OnInit {
   errorMessage = '';
   actionErrorMessage = '';
   deletingProductIds = new Set<number>();
+  readonly isAuthenticated: Signal<boolean>;
 
   constructor(
     private productService: ProductService,
     private activatedRoute: ActivatedRoute,
     private toastrService: ToastrService,
     private cartService: CartService,
-    private changeDetectorRef: ChangeDetectorRef
+    private changeDetectorRef: ChangeDetectorRef,
+    private authService: AuthService
   ) {
-
+    this.isAuthenticated = this.authService.isAuthenticated;
   }
 
   ngOnInit(): void {

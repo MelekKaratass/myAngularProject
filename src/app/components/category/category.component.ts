@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, Signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -6,6 +6,7 @@ import { Category } from '../../models/category';
 import { CategoryService } from '../../services/category.service';
 import { CommonModule } from '@angular/common';
 import { ToastrService } from 'ngx-toastr';
+import { AuthService } from '../../services/auth.service';
 
 
 @Component({
@@ -23,13 +24,17 @@ export class CategoryComponent implements OnInit {
   newCategoryName = '';
   addingCategory = false;
   deletingCategoryIds = new Set<number>();
+  readonly isAuthenticated: Signal<boolean>;
 
   constructor(
     private categoryService: CategoryService,
     private toastrService: ToastrService,
     private router: Router,
-    private changeDetectorRef: ChangeDetectorRef
-  ) { }
+    private changeDetectorRef: ChangeDetectorRef,
+    private authService: AuthService
+  ) {
+    this.isAuthenticated = this.authService.isAuthenticated;
+  }
 
   ngOnInit(): void {
     this.getCategories();

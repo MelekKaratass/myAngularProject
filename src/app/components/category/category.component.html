@@ -28,11 +28,13 @@
                 <span class="category-dot" aria-hidden="true"></span>
                 <span class="category-name">{{ category.categoryName }}</span>
             </a>
-            <button type="button" class="category-delete" [disabled]="deletingCategoryIds.has(category.categoryId)"
-                [attr.aria-label]="'Sil ' + category.categoryName"
-                (click)="deleteCategory(category, $event)">
-                {{ deletingCategoryIds.has(category.categoryId) ? '…' : '×' }}
-            </button>
+            @if (isAuthenticated()) {
+                <button type="button" class="category-delete" [disabled]="deletingCategoryIds.has(category.categoryId)"
+                    [attr.aria-label]="'Sil ' + category.categoryName"
+                    (click)="deleteCategory(category, $event)">
+                    {{ deletingCategoryIds.has(category.categoryId) ? '…' : '×' }}
+                </button>
+            }
         </div>
     </nav>
 
@@ -40,17 +42,19 @@
         Seçili kategori <strong>{{ currentCategory.categoryName }}</strong>
     </div>
 
-    <form class="category-add-form" (ngSubmit)="addCategory()">
-        <label for="newCategoryName" class="form-label">Yeni kategori</label>
-        <div class="input-group">
-            <input type="text" id="newCategoryName" name="newCategoryName" class="form-control"
-                [(ngModel)]="newCategoryName" maxlength="15" required placeholder="Kategori adı">
-            <button type="submit" class="btn btn-primary"
-                [disabled]="addingCategory || !newCategoryName.trim()"
-                [attr.aria-label]="addingCategory ? 'Kategori ekleniyor' : 'Kategori ekle'">
-                {{ addingCategory ? '…' : '+' }}
-            </button>
-        </div>
-        <small>En fazla 15 karakter</small>
-    </form>
+    @if (isAuthenticated()) {
+        <form class="category-add-form" (ngSubmit)="addCategory()">
+            <label for="newCategoryName" class="form-label">Yeni kategori</label>
+            <div class="input-group">
+                <input type="text" id="newCategoryName" name="newCategoryName" class="form-control"
+                    [(ngModel)]="newCategoryName" maxlength="15" required placeholder="Kategori adı">
+                <button type="submit" class="btn btn-primary"
+                    [disabled]="addingCategory || !newCategoryName.trim()"
+                    [attr.aria-label]="addingCategory ? 'Kategori ekleniyor' : 'Kategori ekle'">
+                    {{ addingCategory ? '…' : '+' }}
+                </button>
+            </div>
+            <small>En fazla 15 karakter</small>
+        </form>
+    }
 </section>

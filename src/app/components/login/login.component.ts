@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { LoginRequest } from '../../models/auth';
 import { AuthService } from '../../services/auth.service';
 
@@ -19,6 +19,7 @@ export class LoginComponent {
   constructor(
     private authService: AuthService,
     private router: Router,
+    private activatedRoute: ActivatedRoute,
     private changeDetectorRef: ChangeDetectorRef
   ) { }
 
@@ -54,7 +55,9 @@ export class LoginComponent {
     this.authService.login(this.loginForm.getRawValue()).subscribe({
       next: () => {
         this.isSubmitting = false;
-        void this.router.navigateByUrl('/');
+        const returnUrl = this.activatedRoute.snapshot.queryParamMap.get('returnUrl');
+        const destination = returnUrl?.startsWith('/') && !returnUrl.startsWith('//') ? returnUrl : '/';
+        void this.router.navigateByUrl(destination);
         this.changeDetectorRef.markForCheck();
       },
       error: error => {
