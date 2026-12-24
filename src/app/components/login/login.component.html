@@ -28,6 +28,10 @@
                 <h2 id="login-title">Tekrar hoş geldiniz</h2>
                 <p class="form-description">Devam etmek için giriş bilgilerinizi girin.</p>
 
+                @if (errorMessage) {
+                    <div class="alert alert-danger app-alert" role="alert">{{ errorMessage }}</div>
+                }
+
                 <form [formGroup]="loginForm" (ngSubmit)="submit()" novalidate>
                     <div class="login-field">
                         <label for="email">E-posta adresi</label>
@@ -58,13 +62,17 @@
                         <span>Beni hatırla</span>
                     </label>
 
-                    <button class="login-submit" type="submit">
-                        Giriş yap
+                    <button class="login-submit" type="submit" [disabled]="isSubmitting">
+                        {{ isSubmitting ? 'Giriş yapılıyor...' : 'Giriş yap' }}
                         <span aria-hidden="true">→</span>
                     </button>
                 </form>
 
                 <p class="login-note">Giriş bilgilerinizi güvenliğiniz için kimseyle paylaşmayın.</p>
+                <p class="small text-center mt-3 mb-0 text-secondary">
+                    Hesabınız yok mu?
+                    <a class="text-decoration-none fw-semibold" routerLink="/register">Kayıt olun</a>
+                </p>
             </div>
         </div>
     </section>

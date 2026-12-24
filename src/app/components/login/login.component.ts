@@ -1,12 +1,9 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
-
-export interface LoginRequest {
-  email: string;
-  password: string;
-  remember: boolean;
-}
+import { Router, RouterLink } from '@angular/router';
+import { LoginRequest } from '../../models/auth';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -15,9 +12,16 @@ export interface LoginRequest {
   styleUrl: './login.component.css',
 })
 export class LoginComponent {
-  @Output() loginRequested = new EventEmitter<LoginRequest>();
-
   submitted = false;
+  isSubmitting = false;
+  errorMessage = '';
+
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+    private changeDetectorRef: ChangeDetectorRef
+  ) { }
+
   loginForm = new FormGroup({
     email: new FormControl('', {
       nonNullable: true,
@@ -45,6 +49,37 @@ export class LoginComponent {
       return;
     }
 
-    this.loginRequested.emit(this.loginForm.getRawValue());
+    this.isSubmitting = true;
+    this.errorMessage = '';
+    this.authService.login(this.loginForm.getRawValue()).subscribe({
+      next: () => {
+        this.isSubmitting = false;
+        void this.router.navigateByUrl('/');
+        this.changeDetectorRef.markForCheck();
+      },
+      error: error => {
+        this.isSubmitting = false;
+        this.errorMessage = this.getHttpErrorMessage(error, 'Giriş yapılamadı.');
+        this.changeDetectorRef.markForCheck();
+      }
+    });
+  }
+
+  private getHttpErrorMessage(error: unknown, fallback: string): string {
+    if (!(error instanceof HttpErrorResponse)) {
+      return fallback;
+    }
+
+    const body: unknown = error.error;
+    if (typeof body === 'string' && body.trim()) {
+      return body;
+    }
+
+    if (body && typeof body === 'object' && 'message' in body &&
+      typeof body.message === 'string' && body.message.trim()) {
+      return body.message;
+    }
+
+    return error.status ? `${fallback} (HTTP ${error.status}).` : fallback;
   }
 }

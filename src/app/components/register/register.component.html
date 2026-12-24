@@ -1,0 +1,124 @@
+<div class="login-page">
+    <section class="login-card" aria-labelledby="register-title">
+        <aside class="login-intro">
+            <a class="login-brand" routerLink="/" aria-label="Northwind ana sayfa">
+                <span class="brand-mark" aria-hidden="true">NW</span>
+                <span>
+                    <strong>Northwind</strong>
+                    <small>Yönetim paneli</small>
+                </span>
+            </a>
+
+            <div class="intro-copy">
+                <span class="intro-eyebrow">YENİ BİR BAŞLANGIÇ</span>
+                <h1>Aramıza<br>hoş geldin.</h1>
+                <p>Hesabını oluştur, Northwind yönetim panelini kullanmaya başla.</p>
+            </div>
+
+            <p class="intro-footer">Bilgilerini güvenli ve doğru şekilde paylaş.</p>
+        </aside>
+
+        <div class="login-form-panel">
+            <div class="login-form-content">
+                <a class="back-home-link" routerLink="/">
+                    <span aria-hidden="true">←</span>
+                    Ana sayfaya dön
+                </a>
+                <span class="form-eyebrow">HESAP OLUŞTUR</span>
+                <h2 id="register-title">Kayıt ol</h2>
+                <p class="form-description">Başlamak için bilgilerini gir.</p>
+
+                @if (errorMessage) {
+                    <div class="alert alert-danger app-alert" role="alert">{{ errorMessage }}</div>
+                }
+
+                <form [formGroup]="registerForm" (ngSubmit)="submit()" novalidate>
+                    <div class="login-field">
+                        <label for="firstName">Ad</label>
+                        <input id="firstName" name="firstName" type="text" placeholder="Adınız"
+                            autocomplete="given-name" formControlName="firstName" required maxlength="100"
+                            [attr.aria-invalid]="submitted && firstNameControl.invalid ? 'true' : null"
+                            [attr.aria-describedby]="submitted && firstNameControl.invalid ? 'first-name-error' : null">
+                        @if (submitted && firstNameControl.hasError('required')) {
+                            <small id="first-name-error" class="text-danger">Ad zorunludur.</small>
+                        } @else if (submitted && firstNameControl.hasError('maxlength')) {
+                            <small id="first-name-error" class="text-danger">Ad en fazla 100 karakter olabilir.</small>
+                        }
+                    </div>
+
+                    <div class="login-field">
+                        <label for="lastName">Soyad</label>
+                        <input id="lastName" name="lastName" type="text" placeholder="Soyadınız"
+                            autocomplete="family-name" formControlName="lastName" required maxlength="100"
+                            [attr.aria-invalid]="submitted && lastNameControl.invalid ? 'true' : null"
+                            [attr.aria-describedby]="submitted && lastNameControl.invalid ? 'last-name-error' : null">
+                        @if (submitted && lastNameControl.hasError('required')) {
+                            <small id="last-name-error" class="text-danger">Soyad zorunludur.</small>
+                        } @else if (submitted && lastNameControl.hasError('maxlength')) {
+                            <small id="last-name-error" class="text-danger">Soyad en fazla 100 karakter olabilir.</small>
+                        }
+                    </div>
+
+                    <div class="login-field">
+                        <label for="registerEmail">E-posta adresi</label>
+                        <input id="registerEmail" name="email" type="email" placeholder="ad@ornek.com"
+                            autocomplete="email" formControlName="email" required
+                            [attr.aria-invalid]="submitted && emailControl.invalid ? 'true' : null"
+                            [attr.aria-describedby]="submitted && emailControl.invalid ? 'register-email-error' : null">
+                        @if (submitted && emailControl.hasError('required')) {
+                            <small id="register-email-error" class="text-danger">E-posta adresi zorunludur.</small>
+                        } @else if (submitted && emailControl.hasError('email')) {
+                            <small id="register-email-error" class="text-danger">Geçerli bir e-posta adresi girin.</small>
+                        }
+                    </div>
+
+                    <div class="login-field">
+                        <label for="registerPassword">Şifre</label>
+                        <input id="registerPassword" name="password" type="password" placeholder="En az 8 karakter"
+                            autocomplete="new-password" formControlName="password" required minlength="8"
+                            [attr.aria-invalid]="submitted && passwordControl.invalid ? 'true' : null"
+                            [attr.aria-describedby]="submitted && passwordControl.invalid ? 'register-password-error' : null">
+                        @if (submitted && passwordControl.hasError('required')) {
+                            <small id="register-password-error" class="text-danger">Şifre zorunludur.</small>
+                        } @else if (submitted && passwordControl.hasError('minlength')) {
+                            <small id="register-password-error" class="text-danger">Şifre en az 8 karakter olmalıdır.</small>
+                        }
+                    </div>
+
+                    <div class="login-field">
+                        <label for="confirmPassword">Şifreyi doğrula</label>
+                        <input id="confirmPassword" name="confirmPassword" type="password"
+                            placeholder="Şifrenizi tekrar girin" autocomplete="new-password"
+                            formControlName="confirmPassword" required
+                            [attr.aria-invalid]="submitted && (confirmPasswordControl.invalid || registerForm.hasError('passwordMismatch')) ? 'true' : null"
+                            [attr.aria-describedby]="submitted && (confirmPasswordControl.invalid || registerForm.hasError('passwordMismatch')) ? 'confirm-password-error' : null">
+                        @if (submitted && confirmPasswordControl.hasError('required')) {
+                            <small id="confirm-password-error" class="text-danger">Şifre doğrulaması zorunludur.</small>
+                        } @else if (submitted && registerForm.hasError('passwordMismatch')) {
+                            <small id="confirm-password-error" class="text-danger">Şifreler eşleşmiyor.</small>
+                        }
+                    </div>
+
+                    <label class="remember-option" for="acceptedInfo">
+                        <input id="acceptedInfo" name="acceptedInfo" type="checkbox" formControlName="acceptedInfo"
+                            [attr.aria-invalid]="submitted && registerForm.controls.acceptedInfo.invalid ? 'true' : null">
+                        <span>Kayıt bilgilerimin doğruluğunu onaylıyorum.</span>
+                    </label>
+                    @if (submitted && registerForm.controls.acceptedInfo.invalid) {
+                        <small class="text-danger d-block mb-3">Devam etmek için onay vermelisiniz.</small>
+                    }
+
+                    <button class="login-submit" type="submit" [disabled]="isSubmitting">
+                        {{ isSubmitting ? 'Hesap oluşturuluyor...' : 'Hesap oluştur' }}
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </form>
+
+                <p class="small text-center mt-3 mb-0 text-secondary">
+                    Zaten hesabın var mı?
+                    <a class="text-decoration-none fw-semibold" routerLink="/login">Giriş yap</a>
+                </p>
+            </div>
+        </div>
+    </section>
+</div>
