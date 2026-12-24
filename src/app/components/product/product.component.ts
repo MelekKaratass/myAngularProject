@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from "@angular/common";
 import { HttpErrorResponse } from '@angular/common/http';
 import { Product } from '../../models/product';
@@ -30,7 +30,8 @@ export class ProductComponent implements OnInit {
     private productService: ProductService,
     private activatedRoute: ActivatedRoute,
     private toastrService: ToastrService,
-    private cartService: CartService
+    private cartService: CartService,
+    private changeDetectorRef: ChangeDetectorRef
   ) {
 
   }
@@ -65,13 +66,16 @@ export class ProductComponent implements OnInit {
         this.dataLoaded = true;
         if (!response.success) {
           this.errorMessage = response.message || 'Ürünler yüklenemedi.';
+          this.changeDetectorRef.markForCheck();
           return;
         }
         this.products = response.data;
+        this.changeDetectorRef.markForCheck();
       },
       error: () => {
         this.errorMessage = 'Ürünler yüklenirken bir hata oluştu.';
         this.dataLoaded = true;
+        this.changeDetectorRef.markForCheck();
       }
     });
   }
@@ -93,15 +97,18 @@ export class ProductComponent implements OnInit {
         this.deletingProductIds.delete(product.productId);
         if (response.body?.success === false) {
           this.actionErrorMessage = response.body.message || 'Ürün silinemedi.';
+          this.changeDetectorRef.markForCheck();
           return;
         }
 
         this.products = this.products.filter(item => item.productId !== product.productId);
         this.toastrService.success(response.body?.message || 'Ürün silindi.');
+        this.changeDetectorRef.markForCheck();
       },
       error: error => {
         this.deletingProductIds.delete(product.productId);
         this.actionErrorMessage = this.getHttpErrorMessage(error, 'Ürün silinemedi.');
+        this.changeDetectorRef.markForCheck();
       }
     });
   }

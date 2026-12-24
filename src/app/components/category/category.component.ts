@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -27,7 +27,8 @@ export class CategoryComponent implements OnInit {
   constructor(
     private categoryService: CategoryService,
     private toastrService: ToastrService,
-    private router: Router
+    private router: Router,
+    private changeDetectorRef: ChangeDetectorRef
   ) { }
 
   ngOnInit(): void {
@@ -43,14 +44,17 @@ export class CategoryComponent implements OnInit {
         if (!response.success) {
           this.categories = [];
           this.errorMessage = response.message || 'Kategoriler yüklenemedi.';
+          this.changeDetectorRef.markForCheck();
           return;
         }
         this.categories = response.data;
+        this.changeDetectorRef.markForCheck();
       },
       error: () => {
         this.categories = [];
         this.errorMessage = 'Kategoriler yüklenirken bir hata oluştu.';
         this.dataLoaded = true;
+        this.changeDetectorRef.markForCheck();
       }
     })
   }
@@ -75,16 +79,19 @@ export class CategoryComponent implements OnInit {
         this.addingCategory = false;
         if (response.body?.success === false) {
           this.actionErrorMessage = response.body.message || 'Kategori eklenemedi.';
+          this.changeDetectorRef.markForCheck();
           return;
         }
 
         this.newCategoryName = '';
         this.toastrService.success(response.body?.message || 'Kategori eklendi.');
+        this.changeDetectorRef.markForCheck();
         this.getCategories();
       },
       error: error => {
         this.addingCategory = false;
         this.actionErrorMessage = this.getHttpErrorMessage(error, 'Kategori eklenemedi.');
+        this.changeDetectorRef.markForCheck();
       }
     });
   }
@@ -104,6 +111,7 @@ export class CategoryComponent implements OnInit {
         this.deletingCategoryIds.delete(category.categoryId);
         if (response.body?.success === false) {
           this.actionErrorMessage = response.body.message || 'Kategori silinemedi.';
+          this.changeDetectorRef.markForCheck();
           return;
         }
 
@@ -113,10 +121,12 @@ export class CategoryComponent implements OnInit {
           void this.router.navigate(['/products']);
         }
         this.toastrService.success(response.body?.message || 'Kategori silindi.');
+        this.changeDetectorRef.markForCheck();
       },
       error: error => {
         this.deletingCategoryIds.delete(category.categoryId);
         this.actionErrorMessage = this.getHttpErrorMessage(error, 'Kategori silinemedi.');
+        this.changeDetectorRef.markForCheck();
       }
     });
   }

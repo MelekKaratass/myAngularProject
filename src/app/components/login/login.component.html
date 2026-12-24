@@ -28,21 +28,33 @@
                 <h2 id="login-title">Tekrar hoş geldiniz</h2>
                 <p class="form-description">Devam etmek için giriş bilgilerinizi girin.</p>
 
-                <form (submit)="$event.preventDefault()">
+                <form [formGroup]="loginForm" (ngSubmit)="submit()" novalidate>
                     <div class="login-field">
                         <label for="email">E-posta adresi</label>
                         <input id="email" name="email" type="email" placeholder="ad@ornek.com"
-                            autocomplete="username" required>
+                            autocomplete="username" formControlName="email" required
+                            [attr.aria-invalid]="submitted && emailControl.invalid ? 'true' : null"
+                            [attr.aria-describedby]="submitted && emailControl.invalid ? 'email-error' : null">
+                        @if (submitted && emailControl.hasError('required')) {
+                            <small id="email-error" class="text-danger">E-posta adresi zorunludur.</small>
+                        } @else if (submitted && emailControl.hasError('email')) {
+                            <small id="email-error" class="text-danger">Geçerli bir e-posta adresi girin.</small>
+                        }
                     </div>
 
                     <div class="login-field">
                         <label for="password">Şifre</label>
                         <input id="password" name="password" type="password" placeholder="Şifrenizi girin"
-                            autocomplete="current-password" required>
+                            autocomplete="current-password" formControlName="password" required
+                            [attr.aria-invalid]="submitted && passwordControl.invalid ? 'true' : null"
+                            [attr.aria-describedby]="submitted && passwordControl.invalid ? 'password-error' : null">
+                        @if (submitted && passwordControl.hasError('required')) {
+                            <small id="password-error" class="text-danger">Şifre zorunludur.</small>
+                        }
                     </div>
 
                     <label class="remember-option" for="remember">
-                        <input id="remember" name="remember" type="checkbox">
+                        <input id="remember" name="remember" type="checkbox" formControlName="remember">
                         <span>Beni hatırla</span>
                     </label>
 
