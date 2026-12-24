@@ -9,7 +9,7 @@ import { ResponseModel } from '../models/responseModel';
   providedIn: 'root'
 })
 export class CategoryService {
-  apiUrl = 'https://localhost:7054/api/categories/';
+  apiUrl = '/api/categories/';
 
   constructor(private httpClient: HttpClient) { }
 

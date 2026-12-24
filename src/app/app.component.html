@@ -1,11 +1,15 @@
-<div class="container app-container">
-  <app-navi></app-navi>
-  <div class="row mt-3">
-    <aside class="col-lg-3 mb-4">
-      <app-category></app-category>
-    </aside>
-    <main class="col-lg-9">
-      <router-outlet></router-outlet>
+<div class="container app-container" [class.login-layout]="isLoginPage || !isRouterReady">
+  @if (isRouterReady && !isLoginPage) {
+    <app-navi></app-navi>
+  }
+  <div class="row" [class.mt-3]="isRouterReady && !isLoginPage" [class.login-row]="isLoginPage || !isRouterReady">
+    @if (isRouterReady && !isLoginPage) {
+      <aside class="col-lg-3 mb-4">
+        <app-category></app-category>
+      </aside>
+    }
+    <main [class]="isLoginPage || !isRouterReady ? 'col-12 login-main' : 'col-lg-9'">
+      <router-outlet (activate)="onRouteActivate($event)"></router-outlet>
     </main>
   </div>
 </div>

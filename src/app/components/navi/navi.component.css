@@ -76,6 +76,31 @@
     color: #10243a;
 }
 
+.login-link {
+    background: rgb(255 255 255 / 8%);
+    border: 1px solid rgb(255 255 255 / 35%);
+    border-radius: 0.6rem;
+    color: #fff;
+    display: inline-flex;
+    font-size: 0.9rem;
+    font-weight: 650;
+    justify-content: center;
+    margin-left: auto;
+    padding: 0.65rem 1rem;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.login-link:hover {
+    background: #fff;
+    color: #173b59;
+}
+
+.login-link:focus-visible {
+    outline: 3px solid #48c6ef;
+    outline-offset: 3px;
+}
+
 .add-product-link span {
     font-size: 1.25rem;
     line-height: 1;
@@ -93,5 +118,10 @@
     .app-navbar .navbar-nav {
         align-items: flex-start;
         padding-top: 0.8rem;
+    }
+
+    .login-link {
+        margin: 0.8rem 0 0;
+        width: fit-content;
     }
 }

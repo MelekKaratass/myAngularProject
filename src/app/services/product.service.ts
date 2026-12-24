@@ -13,7 +13,7 @@ import { ResponseModel } from '../models/responseModel';
 
 
 export class ProductService {
-  apiUrl = "https://localhost:7054/api/"
+  apiUrl = "/api/"
   constructor(private httpClient: HttpClient) { }
 
   getProducts():

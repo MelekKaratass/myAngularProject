@@ -1,0 +1,59 @@
+<div class="login-page">
+    <section class="login-card" aria-labelledby="login-title">
+        <aside class="login-intro">
+            <a class="login-brand" routerLink="/" aria-label="Northwind ana sayfa">
+                <span class="brand-mark" aria-hidden="true">NW</span>
+                <span>
+                    <strong>Northwind</strong>
+                    <small>Yönetim paneli</small>
+                </span>
+            </a>
+
+            <div class="intro-copy">
+                <span class="intro-eyebrow">İŞİNİZİN KONTROLÜ SİZDE</span>
+                <h1>Her şey<br>bir arada.</h1>
+                <p>Ürünlerinizi ve operasyonunuzu tek bir yerden kolayca yönetin.</p>
+            </div>
+
+            <p class="intro-footer">Düzenli bir iş, sağlam bir başlangıçla büyür.</p>
+        </aside>
+
+        <div class="login-form-panel">
+            <div class="login-form-content">
+                <a class="back-home-link" routerLink="/">
+                    <span aria-hidden="true">←</span>
+                    Ana sayfaya dön
+                </a>
+                <span class="form-eyebrow">HESABINIZA ERİŞİN</span>
+                <h2 id="login-title">Tekrar hoş geldiniz</h2>
+                <p class="form-description">Devam etmek için giriş bilgilerinizi girin.</p>
+
+                <form (submit)="$event.preventDefault()">
+                    <div class="login-field">
+                        <label for="email">E-posta adresi</label>
+                        <input id="email" name="email" type="email" placeholder="ad@ornek.com"
+                            autocomplete="username" required>
+                    </div>
+
+                    <div class="login-field">
+                        <label for="password">Şifre</label>
+                        <input id="password" name="password" type="password" placeholder="Şifrenizi girin"
+                            autocomplete="current-password" required>
+                    </div>
+
+                    <label class="remember-option" for="remember">
+                        <input id="remember" name="remember" type="checkbox">
+                        <span>Beni hatırla</span>
+                    </label>
+
+                    <button class="login-submit" type="submit">
+                        Giriş yap
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </form>
+
+                <p class="login-note">Giriş bilgilerinizi güvenliğiniz için kimseyle paylaşmayın.</p>
+            </div>
+        </div>
+    </section>
+</div>
