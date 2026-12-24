@@ -88,7 +88,6 @@
     margin-left: auto;
     padding: 0.65rem 1rem;
     text-decoration: none;
-    transition: background-color 160ms ease, color 160ms ease;
 }
 
 .login-link:hover {
@@ -99,6 +98,17 @@
 .login-link:focus-visible {
     outline: 3px solid #48c6ef;
     outline-offset: 3px;
+}
+
+.session-status {
+    color: #d4e2ec;
+    font-size: 0.82rem;
+    margin-left: auto;
+}
+
+.logout-button {
+    cursor: pointer;
+    margin-left: 0.5rem;
 }
 
 .add-product-link span {
@@ -123,5 +133,9 @@
     .login-link {
         margin: 0.8rem 0 0;
         width: fit-content;
+    }
+
+    .session-status {
+        margin: 0.8rem 0 0;
     }
 }

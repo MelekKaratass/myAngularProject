@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { AccessTokenResponse, LoginRequest, RegisterRequest } from '../models/auth';
 
@@ -11,8 +11,11 @@ export class AuthService {
   private readonly tokenKey = 'northwind.accessToken';
   private readonly expirationKey = 'northwind.accessTokenExpiration';
   private accessToken: AccessTokenResponse | null = null;
+  readonly isAuthenticated = signal(false);
 
-  constructor(private httpClient: HttpClient) { }
+  constructor(private httpClient: HttpClient) {
+    this.isAuthenticated.set(this.getAccessToken() !== null);
+  }
 
   login(request: LoginRequest): Observable<AccessTokenResponse> {
     const { email, password } = request;
@@ -29,10 +32,12 @@ export class AuthService {
 
   getAccessToken(): string | null {
     if (this.accessToken && this.isValidToken(this.accessToken)) {
+      this.isAuthenticated.set(true);
       return this.accessToken.token;
     }
 
     this.accessToken = this.readToken(sessionStorage) ?? this.readToken(localStorage);
+    this.isAuthenticated.set(this.accessToken !== null);
     return this.accessToken?.token ?? null;
   }
 
@@ -40,6 +45,7 @@ export class AuthService {
     this.accessToken = null;
     this.clearToken(sessionStorage);
     this.clearToken(localStorage);
+    this.isAuthenticated.set(false);
   }
 
   private saveAccessToken(token: AccessTokenResponse, remember: boolean): void {
@@ -53,6 +59,7 @@ export class AuthService {
     storage.setItem(this.expirationKey, token.expiration);
     this.clearToken(otherStorage);
     this.accessToken = token;
+    this.isAuthenticated.set(true);
   }
 
   private readToken(storage: Storage): AccessTokenResponse | null {
