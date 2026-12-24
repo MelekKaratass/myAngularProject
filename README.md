@@ -1,27 +1,57 @@
 # Northwind
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+Northwind ürün kataloğunu görüntülemek ve yönetmek için geliştirilmiş Angular arayüzü. Ürünler ve kategoriler herkese açık olarak listelenir; ekleme ve silme işlemleri oturum açmış kullanıcılarla sınırlıdır.
 
-## Development server
+## Ekran görüntüleri
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+### Ürün kataloğu
 
-## Code scaffolding
+![Northwind ürün kataloğu](screenshots/catalog.png)
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+### Giriş
 
-## Build
+![Northwind giriş ekranı](screenshots/login.png)
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+### Kayıt
 
-## Running unit tests
+![Northwind kayıt ekranı](screenshots/register.png)
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Özellikler
 
-## Running end-to-end tests
+- Ürünleri listeleme, arama ve kategoriye göre filtreleme
+- Kategorileri listeleme
+- Alışveriş sepeti
+- JWT ile giriş ve kayıt
+- Oturum açan kullanıcılar için ürün/kategori ekleme ve silme
+- Korumalı ürün ekleme sayfası ve oturum kapatma
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Kullanılan teknolojiler
 
-## Further help
+- **Angular 21** ve **TypeScript**
+- **RxJS** ve Angular HttpClient
+- **Angular Router**, reactive forms ve functional HTTP interceptor
+- **Bootstrap 5** ve **ngx-toastr**
+- **ASP.NET Core Web API** backend ve JWT kimlik doğrulaması
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Gereksinimler
+
+- Angular CLI 21 ile uyumlu Node.js ve npm
+- Northwind Web API backend'inin çalışıyor olması
+
+Geliştirme proxy'si `proxy.conf.json` dosyasında `/api` isteklerini `https://localhost:7054` adresine yönlendirir. Backend farklı bir adreste çalışıyorsa bu dosyadaki `target` değerini güncelleyin. `secure: false` yerel geliştirme sertifikası içindir.
+
+## Kurulum ve çalıştırma
+
+```bash
+npm install
+npm start
+```
+
+Uygulama varsayılan olarak [http://localhost:4200](http://localhost:4200) adresinde açılır.
+
+## Yararlı komutlar
+
+```bash
+npm run build
+npm test
+```
